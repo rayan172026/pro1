@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recognizing Tumour Health</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+
+html {scroll-behavior:smooth;}
+
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:#1a0015;
+    color:#f5e6c8;
+    text-align:center;
+}
+
+/* 3D BACKGROUND */
+#dna3d {
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-2;
+}
+
+/* LASER */
+.laser {
+    position:fixed;
+    width:300px;
+    height:300px;
+    background: radial-gradient(circle, rgba(212,175,55,0.25), transparent);
+    pointer-events:none;
+    border-radius:50%;
+    z-index:-1;
+}
+
+/* NAV */
+nav {
+    position:sticky;
+    top:0;
+    background:rgba(0,0,0,0.7);
+    padding:15px;
+    z-index:999;
+}
+
+nav a {
+    margin:12px;
+    color:#d4af37;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover {
+    text-shadow:0 0 10px #d4af37;
+}
+
+/* HEADER */
+header {
+    padding:40px;
+    background: linear-gradient(90deg,#d4af37,#800020,#4b0082);
+}
+
+.logo {
+    width:120px;
+    border-radius:50%;
+    box-shadow:0 0 40px #d4af37;
+}
+
+/* HERO */
+.hero {
+    padding:100px 20px;
+}
+
+.hero h1 {
+    font-size:42px;
+    color:#d4af37;
+    text-shadow:0 0 30px #d4af37;
+}
+
+/* BUTTON */
+.btn {
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(90deg,#d4af37,#ff4d4d);
+    cursor:pointer;
+}
+
+/* SECTIONS */
+section {
+    padding:80px 20px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+section.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+h2 {color:#d4af37;}
+
+/* ✨ الكروت مع التوهج */
+.card {
+    max-width:950px;
+    margin:auto;
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:20px;
+    line-height:1.9;
+
+    box-shadow: 0 0 15px rgba(212,175,55,0.3),
+                0 0 40px rgba(212,175,55,0.1);
+
+    transition:0.4s;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.01);
+
+    box-shadow: 0 0 25px rgba(212,175,55,0.6),
+                0 0 60px rgba(212,175,55,0.3),
+                0 0 100px rgba(212,175,55,0.2);
+}
+
+/* TEAM */
+.team {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.member {
+    width:220px;
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    transition:0.4s;
+
+    box-shadow:0 0 10px rgba(212,175,55,0.2);
+}
+
+.member:hover {
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(212,175,55,0.6);
+}
+
+/* FOOTER */
+footer {
+    padding:20px;
+    background:#800020;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="dna3d"></div>
+<div class="laser" id="laser"></div>
+
+<!-- NAV -->
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#about">عن المشروع</a>
+<a href="#idea">الفكرة</a>
+<a href="#how">الآلية</a>
+<a href="#science">الخلفية</a>
+<a href="#tech">التقنيات</a>
+<a href="#impact">الأثر</a>
+<a href="#future">المستقبل</a>
+<a href="#team">الفريق</a>
+<a href="#contact">تواصل</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+<img src="logo.png" class="logo">
+<h1>Recognizing Tumour Health</h1>
+<p>Redefining Early Cancer Detection Through Smart Biosensing</p>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<h1> ثورة في الكشف المبكر عن السرطان</h1>
+<p>
+منصة مبتكرة تجمع بين التقنيات الحيوية والذكاء الاصطناعي لرصد المؤشرات الورمية (ctDNA)
+قبل ظهور الأعراض وتحويل التشخيص إلى عملية استباقية.
+</p>
+
+<p style="color:#d4af37;font-weight:bold;">
+لأن الاكتشاف المبكر ليس خيارًا… بل ضرورة لإنقاذ الحياة
+</p>
+
+<button class="btn" onclick="go('how')">🚀 اكتشف كيف يعمل</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2> عن المشروع</h2>
+<div class="card">
+<p>
+يعتمد المشروع على تقنية الخزعة السائلة (Liquid Biopsy)، والتي تتيح تحليل الحمض النووي الورمي (ctDNA)
+في الدم دون الحاجة إلى تدخل جراحي.
+</p>
+<p>
+يساعد ذلك في الكشف المبكر، متابعة تطور الورم، وتقييم فعالية العلاج.
+</p>
+</div>
+</section>
+
+<!-- IDEA -->
+<section id="idea">
+<h2>فكرة المشروع</h2>
+<div class="card">
+<p>
+جهاز قابل للارتداء يتم تثبيته على الذراع، يقوم بسحب عينات دقيقة جدًا من الدم وتحليلها
+بشكل مستمر باستخدام مستشعرات حيوية.
+</p>
+</div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+<h2> آلية العمل</h2>
+<div class="card">
+<p> تثبيت الجهاز على الذراع</p>
+<p> سحب عينة دقيقة جدًا</p>
+<p> تحليل ctDNA</p>
+<p> إرسال البيانات</p>
+<p> تحليل ذكي</p>
+<p> تنبيه فوري</p>
+</div>
+</section>
+
+<!-- SCIENCE -->
+<section id="science">
+<h2> الخلفية العلمية</h2>
+<div class="card">
+<p>
+ctDNA مؤشر حيوي يعكس التغيرات الجينية في الخلايا السرطانية.
+</p>
+</div>
+</section>
+
+<!-- TECH -->
+<section id="tech">
+<h2> التقنيات المستخدمة</h2>
+<div class="card">
+<p>الخزعة السائلة</p>
+<p>تحليل ctDNA</p>
+<p>مستشعرات حيوية</p>
+<p>إنترنت الأشياء</p>
+<p>الذكاء الاصطناعي</p>
+</div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+<h2> الأثر المتوقع</h2>
+<div class="card">
+<p>
+تقليل الوفيات وتحسين جودة الحياة من خلال الكشف المبكر.
+</p>
+</div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+<h2> رؤية المستقبل</h2>
+<div class="card">
+<p>
+تحويل الجهاز إلى جزء من الحياة اليومية وربطه بالذكاء الاصطناعي للتنبؤ بالأمراض.
+</p>
+</div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+<h2> فريق العمل</h2>
+
+<div class="card">
+<p>
+فريق من 7 طالبات طموحات يجمعن بين الشغف العلمي والابتكار.
+</p>
+
+<p>مهتمات بمجالات التقنية الحيوية والهندسة الطبية، بهدف تقديم حلول مستقبلية في مجال الرعاية الصحية.</p>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>تواصل معنا</h2>
+<div class="card">
+<p>pr.rth7@gmail.com</p>
+
+</div>
+</section>
+
+<footer>
+ المستقبل لا ينتظر الأعراض… بل يصنعه بالوقاية
+</footer>
+
+<script>
+
+/* SCROLL */
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top<window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* LASER */
+const laser=document.getElementById("laser");
+document.addEventListener("mousemove",(e)=>{
+laser.style.left=e.clientX-150+"px";
+laser.style.top=e.clientY-150+"px";
+});
+
+/* 3D DNA */
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({alpha:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.getElementById("dna3d").appendChild(renderer.domElement);
+
+const geometry=new THREE.BufferGeometry();
+const vertices=[];
+
+for(let i=0;i<200;i++){
+let x=Math.sin(i*0.3)*2;
+let y=i*0.1-10;
+let z=Math.cos(i*0.3)*2;
+vertices.push(x,y,z);
+}
+
+geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices,3));
+const material=new THREE.PointsMaterial({color:0xd4af37,size:0.05});
+const dna=new THREE.Points(geometry,material);
+
+scene.add(dna);
+camera.position.z=5;
+
+function animate(){
+requestAnimationFrame(animate);
+dna.rotation.y+=0.01;
+renderer.render(scene,camera);
+}
+animate();
+
+</script>
+
+</body>
+</html>
